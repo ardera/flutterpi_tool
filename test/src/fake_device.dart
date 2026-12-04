@@ -69,6 +69,9 @@ class FakeDevice implements fl.Device {
   fl.Category? category;
 
   @override
+  Future<fl.CpuArch> get cpuArch async => fl.CpuArch.unknown;
+
+  @override
   fl.DeviceConnectionInterface connectionInterface;
 
   DartDevelopmentService? _dds;
