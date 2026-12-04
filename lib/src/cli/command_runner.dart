@@ -3,6 +3,9 @@
 import 'package:args/command_runner.dart';
 import 'package:flutterpi_tool/src/cli/flutterpi_command.dart';
 import 'package:flutterpi_tool/src/fltool/common.dart';
+import 'package:flutterpi_tool/src/tool_context.dart';
+import 'package:unified_analytics/unified_analytics.dart'
+    show Analytics, NoOpAnalytics;
 
 class FlutterpiToolCommandRunner extends CommandRunner<void>
     implements FlutterCommandRunner {
@@ -69,6 +72,15 @@ class FlutterpiToolCommandRunner extends CommandRunner<void>
       hide: !verboseHelp,
     );
   }
+
+  @override
+  final ToolContext toolContext = LazyFlutterpiToolContext();
+
+  @override
+  Analytics get analytics => const NoOpAnalytics();
+
+  @override
+  FeatureFlags? get featureFlags => null;
 
   @override
   String get usageFooter => '';

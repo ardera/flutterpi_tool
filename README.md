@@ -14,6 +14,15 @@ Setting up is as simple as:
 flutter pub global activate flutterpi_tool
 ```
 
+On Flutter 3.50 and newer this fails inside the SDK's own `flutter_tools` package
+([#100](https://github.com/ardera/flutterpi_tool/issues/100)). Install from a checkout instead, which
+works out the SDK paths for you:
+
+```shell
+git clone https://github.com/ardera/flutterpi_tool.git
+./flutterpi_tool/tool/activate.sh
+```
+
 `flutterpi_tool` is pretty deeply integrated with the official flutter tool, so it's very well possible you encounter errors during this step when using incompatible versions.
 
 If that happens, and `flutter pub global activate` exits with an error, make sure you're on the latest stable flutter SDK. If you're on an older flutter SDK, you might want to add an explicit dependency constraint to use an older version of flutterpi_tool. E.g. for flutter 3.19 you would use flutterpi_tool 0.3.x:

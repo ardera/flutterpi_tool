@@ -192,6 +192,16 @@ class FlutterpiSshDevice extends fl.Device {
   late final flutterpiTargetPlatform = getFlutterpiTargetPlatform();
 
   @override
+  Future<fl.CpuArch> get cpuArch async =>
+      switch ((await flutterpiTargetPlatform).triple) {
+        'arm-linux-gnueabihf' => fl.CpuArch.armv7,
+        'aarch64-linux-gnu' => fl.CpuArch.arm64,
+        'x86_64-linux-gnu' => fl.CpuArch.x64,
+        'riscv64-linux-gnu' => fl.CpuArch.riscv64,
+        _ => fl.CpuArch.unknown,
+      };
+
+  @override
   fl.Category? get category => fl.Category.mobile;
 
   @override

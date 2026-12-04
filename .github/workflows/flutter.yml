@@ -26,10 +26,13 @@ jobs:
         with:
           cache: true
           channel: stable
-          flutter-version: 3.47.0
+          flutter-version: 3.50.0
 
       - name: Install dependencies
-        run: flutter pub get
+        # flutter 3.50 ships flutter_tools as a pub workspace root, which pub
+        # cannot resolve while it is SDK-sourced. The script generates the
+        # machine-specific dependency override that fixes that.
+        run: ./tool/activate.sh --prepare && flutter pub get
 
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .

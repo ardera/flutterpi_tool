@@ -635,6 +635,7 @@ abstract class FlutterpiCache extends Cache {
   final FileSystem fileSystem;
   @protected
   final Platform platform;
+  @override
   @protected
   final MoreOperatingSystemUtils osUtils;
   @protected

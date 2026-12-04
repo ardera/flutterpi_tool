@@ -80,6 +80,12 @@ class MockMoreOperatingSystemUtils implements MoreOperatingSystemUtils {
   @override
   HostPlatform hostPlatform = HostPlatform.linux_x64;
 
+  @override
+  HostPlatform get defaultHostPlatform => hostPlatform;
+
+  @override
+  HostPlatform? hostPlatformOverride;
+
   void Function(File file)? makeExecutableFn;
 
   @override

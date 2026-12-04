@@ -1,3 +1,9 @@
+## 0.14.0 - 2026-12-04
+
+- flutter 3.50.x compatibility
+- `tool/activate.sh` installs flutterpi_tool from a checkout and generates the
+  dependency override that flutter 3.50's `flutter_tools` workspace layout needs
+
 ## 0.13.0 - 2026-11-08
 
 - flutter 3.47.x compatibility

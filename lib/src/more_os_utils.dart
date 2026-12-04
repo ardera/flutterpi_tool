@@ -71,6 +71,16 @@ class MoreOperatingSystemUtilsWrapper implements MoreOperatingSystemUtils {
   final OperatingSystemUtils os;
 
   @override
+  HostPlatform? get hostPlatformOverride => os.hostPlatformOverride;
+
+  @override
+  set hostPlatformOverride(HostPlatform? override) =>
+      os.hostPlatformOverride = override;
+
+  @override
+  HostPlatform get defaultHostPlatform => os.defaultHostPlatform;
+
+  @override
   void chmod(FileSystemEntity entity, String mode) {
     return os.chmod(entity, mode);
   }
@@ -212,6 +222,16 @@ class DelegatingMoreOsUtils implements MoreOperatingSystemUtils {
 
   @protected
   final MoreOperatingSystemUtils delegate;
+
+  @override
+  HostPlatform? get hostPlatformOverride => delegate.hostPlatformOverride;
+
+  @override
+  set hostPlatformOverride(HostPlatform? override) =>
+      delegate.hostPlatformOverride = override;
+
+  @override
+  HostPlatform get defaultHostPlatform => delegate.defaultHostPlatform;
 
   @override
   void chmod(FileSystemEntity entity, String mode) {

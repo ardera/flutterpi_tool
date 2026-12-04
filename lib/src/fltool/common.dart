@@ -87,3 +87,8 @@ export 'package:flutter_tools/src/web/devfs_config.dart';
 export 'package:flutter_tools/src/build_system/targets/native_assets.dart';
 export 'package:flutter_tools/src/hook_runner.dart';
 export 'package:flutter_tools/src/build_system/targets/hook_runner_native.dart';
+export 'package:flutter_tools/src/context/tool_context.dart';
+export 'package:flutter_tools/src/git.dart';
+export 'package:flutter_tools/src/native_assets.dart'
+    show TestCompilerNativeAssetsBuilder;
+export 'package:flutter_tools/src/pre_run_validator.dart';
